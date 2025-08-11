@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3514/3514491.png" type="image/png">
+    <title>Supermarket Billing System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #0ea5ff 0%, #0284c7 100%);
+            border-bottom: 2px solid #0ea5ff;
+        }
+        
+        .card {
+            background-color: #111;
+            border: 1px solid #333;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(14, 165, 255, 0.1);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #0ea5ff 0%, #0284c7 100%);
+            color: white;
+            border-bottom: 1px solid #333;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        .form-control, .form-select {
+            background-color: #222;
+            border: 1px solid #444;
+            color: #fff;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background-color: #333;
+            border-color: #0ea5ff;
+            color: #fff;
+            box-shadow: 0 0 0 0.2rem rgba(14, 165, 255, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5ff 0%, #0284c7 100%);
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            transform: translateY(-1px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            border: none;
+        }
+        
+        .table {
+            color: #fff;
+        }
+        
+        .table th {
+            background-color: #333;
+            border-color: #444;
+        }
+        
+        .table td {
+            border-color: #444;
+        }
+        
+        .dropdown-menu {
+            background-color: #222;
+            border: 1px solid #444;
+        }
+        
+        .dropdown-item {
+            color: #fff;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #333;
+            color: #0ea5ff;
+        }
+        
+        .alert {
+            border-radius: 5px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: #0ea5ff;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+        }
+        
+        .total-section {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .suggestion-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #444;
+        }
+        
+        .suggestion-item:hover {
+            background: #333;
+        }
+        
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+		
+		#subtotal, #change {
+		     background-color: #222 !important;
+		     color: #fff !important;
+		     border: 1px solid #444;
+		 }
+
+		 /* Highlight when Amount Given has value */
+		 #amountGiven:not(:placeholder-shown) ~ #subtotal,
+		 #amountGiven:not(:placeholder-shown) ~ #change {
+		     border: 2px solid #0ea5ff !important;
+		     box-shadow: 0 0 5px #0ea5ff;
+		 }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shopping-cart me-2"></i>
+                Supermarket Billing System
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="products.html">
+                    <i class="fas fa-box me-1"></i>Products
+                </a>
+                <a class="nav-link" href="customers.html">
+                    <i class="fas fa-users me-1"></i>Customers
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-receipt me-2"></i>New Bill
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Customer Section -->
+                        <div class="mb-4">
+                            <label class="form-label">Customer</label>
+                            <div class="position-relative">
+                                <input type="text" class="form-control" id="customerSearch" 
+                                       placeholder="Search customer by name or phone...">
+                                <div class="suggestion-dropdown" id="customerSuggestions"></div>
+                            </div>
+                            <div id="selectedCustomer" class="mt-2" style="display: none;">
+                                <div class="alert alert-info">
+                                    <strong>Selected:</strong> <span id="customerName"></span> - <span id="customerPhone"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Section -->
+                        <div class="mb-4">
+                            <label class="form-label">Add Product</label>
+                            <div class="position-relative">
+                                <input type="text" class="form-control" id="productSearch" 
+                                       placeholder="Search product by name or barcode...">
+                                <div class="suggestion-dropdown" id="productSuggestions"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bill Items Table -->
+                        <div class="table-responsive">
+                            <table class="table table-dark">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Unit Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billItems">
+                                    <!-- Items will be added here dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Payment Section -->
+                        <div class="total-section">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Subtotal</label>
+                                        <input type="text" class="form-control" id="subtotal" readonly value="₹0.00">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Amount Given</label>
+                                        <input type="number" class="form-control" id="amountGiven" step="0.01" min="0">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Change</label>
+                                        <input type="text" class="form-control" id="change" readonly value="₹0.00">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-end">
+                                    <div class="d-grid gap-2 w-100">
+                                        <button class="btn btn-success" id="paidBtn" disabled>
+                                            <i class="fas fa-check me-2"></i>Paid
+                                        </button>
+                                        <button class="btn btn-primary" id="printBtn" disabled>
+                                            <i class="fas fa-print me-2"></i>Print Bill
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>Quick Actions
+                        </h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="clearBill()">
+                                <i class="fas fa-plus me-2"></i>New Bill
+                            </button>
+                            <button class="btn btn-outline-info" onclick="window.open('products.html', '_blank')">
+                                <i class="fas fa-box me-2"></i>Manage Products
+                            </button>
+                            <button class="btn btn-outline-info" onclick="window.open('customers.html', '_blank')">
+                                <i class="fas fa-users me-2"></i>Manage Customers
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1050;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/billing.js"></script>
+</body>
+</html>
